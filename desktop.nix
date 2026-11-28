@@ -48,27 +48,11 @@ services.udev.extraRules = ''
     });
   '';
 
-  xdg.portal = {
-    enable = true;
-    wlr.enable = true;
-    extraPortals = [ pkgs.xdg-desktop-portal-gtk pkgs.xdg-desktop-portal-wlr ];
-    config.common.default = "*";
-  };
-
   programs.xwayland.enable = true;
 
-  programs.sway = {
-    enable = true;
-    package = pkgs.swayfx;
-  };
-
-  services.greetd = {
-    enable = true;
-    settings.default_session = {
-      command = "${pkgs.tuigreet}/bin/tuigreet --remember --time --cmd sway";
-      user = "greeter";
-    };
-  };
+  services.xserver.enable = true;
+  services.desktopManager.gnome.enable = true;
+  services.displayManager.gdm.enable = true;
 
   services.xserver.xkb = {
     layout = "hu";
@@ -82,21 +66,12 @@ services.udev.extraRules = ''
 
   programs.fuse.userAllowOther = true;
   services.accounts-daemon.enable = true;
-  services.tumbler.enable = true;
   hardware.bluetooth.enable = true;
   hardware.sane.enable = true;
-  services.blueman.enable = true;
   services.upower.enable = true;
 
   environment.systemPackages = with pkgs; [
-    fuzzel
-    swayr
-    mako
-    networkmanagerapplet
-    networkmanager_dmenu
-    thunar
-    thunar-volman
-    waybar
-    sfwbar
+    gnome-tweaks
   ];
+
 }
