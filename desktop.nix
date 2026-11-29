@@ -50,18 +50,25 @@ services.udev.extraRules = ''
 
   programs.xwayland.enable = true;
 
-  services.xserver.enable = true;
   services.desktopManager.gnome.enable = true;
   services.displayManager.gdm.enable = true;
+
+
+  xdg.portal = {
+    enable = true;
+    extraPortals = [
+      pkgs.xdg-desktop-portal-gnome
+      pkgs.xdg-desktop-portal-gtk
+    ];
+    configPackages = [
+      pkgs.xdg-desktop-portal-gnome
+      pkgs.xdg-desktop-portal-gtk
+    ];
+  };
 
   services.xserver.xkb = {
     layout = "hu";
     variant = "";
-  };
-
-  services.gvfs = {
-    enable = true;
-    package = pkgs.gnome.gvfs;
   };
 
   programs.fuse.userAllowOther = true;
@@ -69,6 +76,8 @@ services.udev.extraRules = ''
   hardware.bluetooth.enable = true;
   hardware.sane.enable = true;
   services.upower.enable = true;
+  services.gnome.gnome-keyring.enable = true;
+
 
   environment.systemPackages = with pkgs; [
     gnome-tweaks
