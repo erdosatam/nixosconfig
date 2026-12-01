@@ -50,8 +50,20 @@ services.udev.extraRules = ''
 
   programs.xwayland.enable = true;
 
-  services.desktopManager.gnome.enable = true;
-  services.displayManager.gdm.enable = true;
+  programs.niri.enable = true;
+
+  programs.noctalia = {
+    enable = true;
+    systemd.enable = true;
+  };
+
+  services.displayManager.noctalia-greeter = {
+    enable = true;
+    cursorTheme = {
+      package = pkgs.bibata-cursors;
+      name = "Bibata-Original-Ice";
+    };
+  };
 
 
   xdg.portal = {
@@ -78,9 +90,8 @@ services.udev.extraRules = ''
   services.upower.enable = true;
   services.gnome.gnome-keyring.enable = true;
 
-
   environment.systemPackages = with pkgs; [
-    gnome-tweaks
+    fuzzel
   ];
 
 }
