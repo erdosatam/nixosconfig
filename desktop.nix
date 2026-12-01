@@ -94,6 +94,8 @@ services.udev.extraRules = ''
     fuzzel
     xwayland-satellite
     brightnessctl
+    thunar
+    thunar-volman
   ];
 
 }
