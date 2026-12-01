@@ -93,6 +93,7 @@ services.udev.extraRules = ''
   environment.systemPackages = with pkgs; [
     fuzzel
     xwayland-satellite
+    brightnessctl
   ];
 
 }
