@@ -27,11 +27,12 @@
 
 
   # Steam engedélyezése
-  programs.steam = {
-    enable = true;
-    remotePlay.openFirewall = true;
-    dedicatedServer.openFirewall = true;
-  };
+ programs.steam = {
+   enable = true;
+   remotePlay.openFirewall = true;
+   dedicatedServer.openFirewall = true;
+   gamescopeSession.enable = true;
+ };
 
   # Vulkan Validation Layers és Gaming eszközök
   environment.systemPackages = with pkgs; [
