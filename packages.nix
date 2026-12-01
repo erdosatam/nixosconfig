@@ -8,7 +8,9 @@
   };
 
   fonts.fontDir.enable = true;
-
+  
+  services.teamviewer.enable = true;
+  
   environment.systemPackages = with pkgs; [
     lite-xl
     heimdal
