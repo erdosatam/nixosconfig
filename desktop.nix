@@ -85,6 +85,18 @@ services.udev.extraRules = ''
     variant = "";
   };
 
+  services.udisks2.enable = true;
+
+  # Opcionális: ha a fájlkezelő (pl. Thunar, Nautilus, PCManFM) GVFS-t használ
+  services.gvfs.enable = true;
+
+  # Ha minimalista WM/compositor alatt (pl. Sway, Niri, River, Hyprland) automatikus csatolást szeretnél:
+  services.udiskie = {
+    enable = true;
+    automount = true;
+    notify = true;
+  };
+
   programs.fuse.userAllowOther = true;
   services.accounts-daemon.enable = true;
   hardware.bluetooth.enable = true;
