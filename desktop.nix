@@ -88,7 +88,7 @@ services.udev.extraRules = ''
   
   # Opcionális: ha a fájlkezelő (pl. Thunar, Nautilus, PCManFM) GVFS-t használ
   services.gvfs.enable = true;
-
+  services.udisks2.enable = true;
   # Ha minimalista WM/compositor alatt (pl. Sway, Niri, River, Hyprland) automatikus csatolást szeretnél:
   
   programs.fuse.userAllowOther = true;
