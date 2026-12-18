@@ -36,6 +36,7 @@
 
   # Vulkan Validation Layers és Gaming eszközök
   environment.systemPackages = with pkgs; [
+    dxvk
     mangohud # Opcionális: FPS / hardware overlay
   ];
 }
