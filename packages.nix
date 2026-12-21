@@ -34,7 +34,6 @@
     wofi
     grim
     wl-clipboard
-    xwayland-satellite
     upower
     slurp
     ripgrep
