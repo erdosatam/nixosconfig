@@ -104,6 +104,9 @@ services.udev.extraRules = ''
     brightnessctl
     thunar
     thunar-volman
+    thunar-archive-plugin
+    thunar-media-tags-plugin    
+    wdisplays
   ];
 
 }
