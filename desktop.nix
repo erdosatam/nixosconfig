@@ -50,34 +50,22 @@ services.udev.extraRules = ''
 
   programs.xwayland.enable = true;
 
-  programs.niri.enable = true;
-
-  programs.noctalia = {
-    enable = true;
-    systemd.enable = true;
-  };
-
-  services.displayManager.noctalia-greeter = {
-    enable = true;
-    cursorTheme = {
-      package = pkgs.bibata-cursors;
-      name = "Bibata-Original-Ice";
-    };
-  };
-
+  services.desktopManager.plasma6.enable = true;
+  services.displayManager.sddm.enable = true;
+  services.displayManager.sddm.wayland.enable = true;
 
   xdg.portal = {
     enable = true;
     extraPortals = [
-      pkgs.xdg-desktop-portal-gnome
+      pkgs.xdg-desktop-portal-kde
       pkgs.xdg-desktop-portal-gtk
     ];
     config = {
-    niri = {
-      default = [ "gnome" "gtk" ];
-      "org.freedesktop.impl.portal.FileChooser" = [ "gtk" ];
+      common = {
+        default = [ "kde" "gtk" ];
+        "org.freedesktop.impl.portal.FileChooser" = [ "gtk" ];
+      };
     };
-  };
   };
 
   services.xserver.xkb = {
@@ -99,13 +87,7 @@ services.udev.extraRules = ''
   services.gnome.gnome-keyring.enable = true;
 
   environment.systemPackages = with pkgs; [
-    fuzzel
-    xwayland-satellite
     brightnessctl
-    thunar
-    thunar-volman
-    thunar-archive-plugin
-    thunar-media-tags-plugin    
     wdisplays
   ];
 
