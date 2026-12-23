@@ -84,7 +84,8 @@ services.udev.extraRules = ''
 
   environment.systemPackages = with pkgs; [
     brightnessctl
-    wdisplays
+    fuzzel
+    
   ];
 
 }
