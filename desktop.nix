@@ -85,10 +85,7 @@ services.udev.extraRules = ''
   environment.systemPackages = with pkgs; [
     brightnessctl
     fuzzel
-    (python3.withPackages (ps: with ps; [
-      pyqt6
-    # Add extra modules here if needed, e.g., pyqt6-webengine, pyqt6-svg
-    ]))    
+    kdePackages.plasma-workspace   
   ];
 
 }
