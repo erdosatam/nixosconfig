@@ -56,10 +56,6 @@ services.udev.extraRules = ''
 
   xdg.portal = {
     enable = true;
-    extraPortals = [
-      pkgs.xdg-desktop-portal-kde
-      pkgs.xdg-desktop-portal-gtk
-    ];
     config = {
       common = {
         default = [ "kde" "gtk" ];
