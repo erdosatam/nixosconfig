@@ -85,6 +85,7 @@ services.udev.extraRules = ''
   environment.systemPackages = with pkgs; [
     brightnessctl
     fuzzel
+    pyqt6
     
   ];
 
