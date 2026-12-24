@@ -9,6 +9,7 @@
     ./hw_net.nix
     ./dev_core.nix
     ./gaming.nix
+    ./virtualbox.nix
     ./packages.nix
     ./flatpak.nix
     ./desktop.nix
