@@ -85,6 +85,7 @@ services.udev.extraRules = ''
   environment.systemPackages = with pkgs; [
     brightnessctl
     fuzzel
+    arc-kde-theme
     kdePackages.plasma-workspace   
   ];
 
