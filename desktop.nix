@@ -50,15 +50,25 @@ services.udev.extraRules = ''
 
   programs.xwayland.enable = true;
 
-  services.desktopManager.plasma6.enable = true;
-  services.displayManager.sddm.enable = true;
-  services.displayManager.sddm.wayland.enable = true;
+  services.desktopManager.pantheon.enable = true;
+
+  services.displayManager.noctalia-greeter = {
+    enable = true;
+    settings = {
+      cursor.size = 24;
+      keyboard.layout = "hu";
+    };
+    cursorTheme = {
+      package = pkgs.bibata-cursors;
+      name = "Bibata-Original-Ice";
+    };
+  };
 
   xdg.portal = {
     enable = true;
     config = {
       common = {
-        default = [ "kde" "gtk" ];
+        default = [ "pantheon" "gtk" ];
         "org.freedesktop.impl.portal.FileChooser" = [ "gtk" ];
       };
     };
@@ -85,8 +95,6 @@ services.udev.extraRules = ''
   environment.systemPackages = with pkgs; [
     brightnessctl
     fuzzel
-    arc-kde-theme
-    kdePackages.plasma-workspace   
   ];
 
 }
