@@ -38,7 +38,6 @@
   # Hálózat
   networking.hostName = "lenovo-ideapad";
   networking.networkmanager.enable = true;
-  programs.nm-applet.enable = false;
 
   # Időzóna és Nyelv
   time.timeZone = "Europe/Budapest";
