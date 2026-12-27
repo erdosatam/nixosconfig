@@ -50,14 +50,14 @@ services.udev.extraRules = ''
 
   programs.xwayland.enable = true;
 
-  services.desktopManager.gnome.enable = true;
+  services.desktopManager.budgie.enable = true;
   services.displayManager.gdm.enable = true;
 
   xdg.portal = {
     enable = true;
     config = {
       common = {
-        default = [ "gnome" "gtk" ];
+        default = [ "wlr" "gtk" ];
         "org.freedesktop.impl.portal.FileChooser" = [ "gtk" ];
       };
     };
@@ -84,7 +84,6 @@ services.udev.extraRules = ''
   environment.systemPackages = with pkgs; [
     brightnessctl
     fuzzel
-    gnome-tweaks
   ];
 
 }
