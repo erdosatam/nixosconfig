@@ -50,18 +50,13 @@ services.udev.extraRules = ''
 
   programs.xwayland.enable = true;
 
-  services.desktopManager.budgie.enable = true;
-  services.displayManager.gdm.enable = true;
-
-  xdg.portal = {
+  services.desktopManager.plasma6.enable = true;
+  services.displayManager.sddm = {
     enable = true;
-    config = {
-      common = {
-        default = [ "wlr" "gtk" ];
-        "org.freedesktop.impl.portal.FileChooser" = [ "gtk" ];
-      };
-    };
+    wayland.enable = true;
   };
+
+  xdg.portal.enable = true;
 
   services.xserver.xkb = {
     layout = "hu";
