@@ -50,25 +50,16 @@ services.udev.extraRules = ''
 
   programs.xwayland.enable = true;
 
-  services.desktopManager.pantheon.enable = true;
+  services.desktopManager.gnome.enable = true;
+  services.displayManager.gdm.enable = true;
 
-  services.displayManager.noctalia-greeter = {
-    enable = true;
-    settings = {
-      cursor.size = 24;
-      keyboard.layout = "hu";
-    };
-    cursorTheme = {
-      package = pkgs.bibata-cursors;
-      name = "Bibata-Original-Ice";
-    };
-  };
+  services.gnome.core-utilities.enable = false;
 
   xdg.portal = {
     enable = true;
     config = {
       common = {
-        default = [ "pantheon" "gtk" ];
+        default = [ "gnome" "gtk" ];
         "org.freedesktop.impl.portal.FileChooser" = [ "gtk" ];
       };
     };
@@ -95,7 +86,6 @@ services.udev.extraRules = ''
   environment.systemPackages = with pkgs; [
     brightnessctl
     fuzzel
-    pantheon-tweaks
   ];
 
 }
