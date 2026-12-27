@@ -95,6 +95,7 @@ services.udev.extraRules = ''
   environment.systemPackages = with pkgs; [
     brightnessctl
     fuzzel
+    pantheon-tweaks
   ];
 
 }
