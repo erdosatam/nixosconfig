@@ -84,6 +84,7 @@ services.udev.extraRules = ''
   environment.systemPackages = with pkgs; [
     brightnessctl
     fuzzel
+    gnome-tweaks
   ];
 
 }
