@@ -53,8 +53,6 @@ services.udev.extraRules = ''
   services.desktopManager.gnome.enable = true;
   services.displayManager.gdm.enable = true;
 
-  services.gnome.core-utilities.enable = false;
-
   xdg.portal = {
     enable = true;
     config = {
