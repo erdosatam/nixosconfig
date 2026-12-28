@@ -13,6 +13,7 @@
     ./packages.nix
     ./flatpak.nix
     ./desktop.nix
+    ./networking.nix
   ];
 
   environment.sessionVariables = {
